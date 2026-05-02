@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卒中风险自测 · 五运六气</title>
+<style>
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #1e2d3d;
+  --text-light: #5f6f82;
+  --border: #d0d9e4;
+  --accent: #1a4b8c;
+  --accent2: #2970b8;
+  --accent-light: #e8f0f8;
+  --risk-low: #38a169;
+  --risk-mild: #d69e2e;
+  --risk-moderate: #dd6b20;
+  --risk-high: #e53e3e;
+  --risk-veryhigh: #9b2c2c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #edf2f7 0%, #f0f4f8 30%, #f7fafd 70%, #edf2f7 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.7;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Side decorations */
+.side-decor {
+  position: fixed;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+}
+.side-decor.left {
+  left: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 800'%3E%3Ctext x='60' y='120' text-anchor='middle' font-size='80' fill='%232970b8'%3E☯%3C/text%3E%3Ctext x='60' y='260' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E阴%3C/text%3E%3Ctext x='60' y='290' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E阳%3C/text%3E%3Ctext x='60' y='340' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E五%3C/text%3E%3Ctext x='60' y='370' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E运%3C/text%3E%3Ctext x='60' y='400' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E六%3C/text%3E%3Ctext x='60' y='430' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E气%3C/text%3E%3Ctext x='60' y='520' text-anchor='middle' font-size='14' fill='%232970b8' font-family='serif'%3E木%3C/text%3E%3Ctext x='60' y='545' text-anchor='middle' font-size='14' fill='%232970b8' font-family='serif'%3E火%3C/text%3E%3Ctext x='60' y='570' text-anchor='middle' font-size='14' fill='%232970b8' font-family='serif'%3E土%3C/text%3E%3Ctext x='60' y='595' text-anchor='middle' font-size='14' fill='%232970b8' font-family='serif'%3E金%3C/text%3E%3Ctext x='60' y='620' text-anchor='middle' font-size='14' fill='%232970b8' font-family='serif'%3E水%3C/text%3E%3C/svg%3E") repeat-y center top / 100px auto;
+}
+.side-decor.right {
+  right: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 900'%3E%3Ctext x='60' y='150' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E风%3C/text%3E%3Ctext x='60' y='180' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E寒%3C/text%3E%3Ctext x='60' y='210' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E暑%3C/text%3E%3Ctext x='60' y='240' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E湿%3C/text%3E%3Ctext x='60' y='270' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E燥%3C/text%3E%3Ctext x='60' y='300' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E火%3C/text%3E%3Ctext x='60' y='390' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E厥%3C/text%3E%3Ctext x='60' y='420' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E阴%3C/text%3E%3Ctext x='60' y='450' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E少%3C/text%3E%3Ctext x='60' y='480' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E太%3C/text%3E%3Ctext x='60' y='510' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E阳%3C/text%3E%3Ctext x='60' y='540' text-anchor='middle' font-size='16' fill='%232970b8' font-family='serif'%3E明%3C/text%3E%3C/svg%3E") repeat-y center top / 100px auto;
+}
+@media (max-width: 960px) {
+  .side-decor { display: none; }
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(180deg, #fff 0%, #f0f4f8 100%);
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 20px;
+}
+.header .seal {
+  display: inline-block;
+  border: 3px solid var(--accent2);
+  color: var(--accent2);
+  padding: 6px 16px;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+  font-family: "STKaiti", "KaiTi", serif;
+}
+.header h1 {
+  font-family: "STXingkai", "STKaiti", "KaiTi", "FangSong", serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin: 8px 0 4px;
+  color: var(--accent);
+}
+
+.year-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.year-panel .panel-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  border-left: 4px solid var(--accent2);
+  padding-left: 10px;
+  margin-bottom: 12px;
+}
+.year-select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.year-select-row label { font-weight: 600; font-size: 14px; }
+.year-select-row select {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.year-select-row select:focus { outline: none; border-color: var(--accent2); }
+.year-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 14px;
+}
+.year-summary .ys-item strong { color: var(--accent); }
+.qi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.qi-item {
+  background: linear-gradient(135deg, #fff, #f5f8fb);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 12px;
+}
+.qi-item.active {
+  border-color: var(--accent2);
+  background: linear-gradient(135deg, #edf4fc, #e3edf8);
+  box-shadow: 0 0 0 2px rgba(41,112,184,0.15);
+}
+.qi-item .qi-name { font-weight: 700; color: var(--accent); font-size: 13px; }
+.qi-item .qi-date { font-size: 11px; color: var(--text-light); }
+.qi-item .qi-keqi { font-size: 11px; color: var(--accent2); margin-top: 1px; }
+.qi-item .tag-current {
+  display: inline-block;
+  background: var(--accent2);
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-top: 2px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.card h3 {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.card .subtitle {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.progress-wrap { margin-bottom: 20px; }
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--risk-low), var(--accent2));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.step-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--border);
+  text-align: center;
+  line-height: 18px;
+  font-size: 10px;
+  color: #fff;
+  transition: background 0.3s;
+}
+.step-dot.done { background: var(--risk-low); }
+.step-dot.current { background: var(--accent2); }
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.form-group .hint { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
+.option-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.option-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.option-btn:hover { border-color: var(--accent2); background: var(--accent-light); }
+.option-btn.selected {
+  border-color: var(--accent2);
+  background: #e3edf8;
+  color: var(--accent2);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(41,112,184,0.2);
+}
+
+.btn-row { display: flex; gap: 12px; margin-top: 24px; }
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent2); color: #fff; flex: 1; }
+.btn-primary:hover { background: #1e5a9e; }
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-light);
+}
+.btn-secondary:hover { background: #edf2f7; }
+
+.result-header { text-align: center; padding: 24px 0; }
+.risk-circle {
+  position: relative;
+  width: 180px; height: 180px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+}
+.risk-circle .score { font-size: 48px; font-weight: 800; line-height: 1; }
+.risk-circle .label { font-size: 14px; opacity: 0.9; }
+
+.result-section {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fafcfd;
+}
+.result-section h4 { font-size: 15px; color: var(--accent); margin-bottom: 8px; }
+.result-section ul { list-style: none; padding: 0; }
+.result-section li {
+  padding: 4px 0 4px 16px;
+  position: relative;
+  font-size: 14px;
+}
+.result-section li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent2);
+}
+.warning-box {
+  background: #edf4fc;
+  border: 1px solid var(--accent2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+.risk-factors-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.factor-chip {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #f5f8fb;
+}
+.factor-chip .val { font-weight: 600; }
+.factor-chip.high-risk { background: #ffeaea; color: #c53030; }
+
+.disclaimer {
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: 24px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.hidden { display: none; }
+
+@media (max-width: 480px) {
+  .option-group { flex-direction: column; }
+  .btn-row { flex-direction: column; }
+  .qi-grid { grid-template-columns: 1fr 1fr; }
+  .risk-factors-summary { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="side-decor left"></div>
+<div class="side-decor right"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="seal" id="headerSeal">丙午</div>
+    <h1>卒中风险自测</h1>
+    <div style="font-size:14px;color:var(--text-light);" id="headerYear">2026年 · 五运六气体质评估</div>
+  </div>
+
+  <!-- Year Panel -->
+  <div class="year-panel">
+    <div class="panel-title">年份五运六气</div>
+    <div class="year-select-row">
+      <label for="yearSelect">选择年份:</label>
+      <select id="yearSelect" onchange="onYearChange()"></select>
+      <span style="font-size:12px;color:var(--text-light);" id="currentDate"></span>
+    </div>
+    <div class="year-summary" id="yearSummary"></div>
+    <div class="qi-grid" id="qiGrid"></div>
+    <div style="font-size:12px;color:var(--text-light);margin-top:8px;">
+      * 岁运主全年，司天主上半年，在泉主下半年。六气每步约60天。
+    </div>
+  </div>
+
+  <!-- Step Content -->
+  <div class="card" id="stepCard"></div>
+
+  <div class="disclaimer">
+    <strong>免责声明：</strong>本工具仅供健康科普参考，不构成医疗诊断。如有任何不适，请及时就医。评分不代表临床诊断结论。
+  </div>
+
+</div>
+
+<script>
+// ===== 天干地支 & 五运六气 COMPUTATION =====
+const TIAN_GAN = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const DI_ZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+
+// 五运: [天干pair] → { element, nature }
+// 甲己化土, 乙庚化金, 丙辛化水, 丁壬化木, 戊癸化火
+// Yang stems (odd index 0,2,4,6,8) = 太过, Yin stems (even after first) = 不及
+const YUN_MAP = ['土','金','水','木','火','土','金','水','木','火'];
+const YUN_ELEMENT_INFO = {
+  '木': { element:'wood', nature:'风', desc:'风邪偏盛', adviseEle:'平肝潜阳' },
+  '火': { element:'fire', nature:'热', desc:'热邪偏盛', adviseEle:'滋阴降火' },
+  '土': { element:'earth', nature:'湿', desc:'湿邪偏盛', adviseEle:'健脾祛湿' },
+  '金': { element:'metal', nature:'燥', desc:'燥邪偏盛', adviseEle:'润燥养阴' },
+  '水': { element:'water', nature:'寒', desc:'寒气偏盛', adviseEle:'温阳散寒' },
+};
+
+// 司天-在泉 mapping (by 地支 index)
+// 子午→少阴君火/阳明燥金, 丑未→太阴湿土/太阳寒水, 寅申→少阳相火/厥阴风木
+// 卯酉→阳明燥金/少阴君火, 辰戌→太阳寒水/太阴湿土, 巳亥→厥阴风木/少阳相火
+const SI_TIAN_MAP = [
+  '少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水','厥阴风木',
+  '少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水','厥阴风木'
+];
+const ZAI_QUAN_MAP = [
+  '阳明燥金','太阳寒水','厥阴风木','少阴君火','太阴湿土','少阳相火',
+  '阳明燥金','太阳寒水','厥阴风木','少阴君火','太阴湿土','少阳相火'
+];
+
+// 六气 circular sequence
+const LIU_QI = ['厥阴风木','少阴君火','太阴湿土','少阳相火','阳明燥金','太阳寒水'];
+
+// 六气 日期范围 (approximate, based on solar terms)
+const QI_DATES = [
+  { name:'初之气', start:[1,20], end:[3,20] },
+  { name:'二之气', start:[3,21], end:[5,20] },
+  { name:'三之气', start:[5,21], end:[7,22] },
+  { name:'四之气', start:[7,23], end:[9,22] },
+  { name:'五之气', start:[9,23], end:[11,22] },
+  { name:'终之气', start:[11,23], end:[1,19] },
+];
+
+function computeWuyunLiuqi(year) {
+  const tgIdx = (year - 4) % 10;
+  const dzIdx = (year - 4) % 12;
+  const tg = TIAN_GAN[tgIdx];
+  const dz = DI_ZHI[dzIdx];
+
+  const isYang = tgIdx % 2 === 0; // 甲(0),丙(2),戊(4),庚(6),壬(8) are yang
+  const yunElement = YUN_MAP[tgIdx];
+  const yunStr = yunElement + '运' + (isYang ? '太过' : '不及');
+  const elementInfo = YUN_ELEMENT_INFO[yunElement];
+  const nature = elementInfo.nature;
+
+  const sitian = SI_TIAN_MAP[dzIdx];
+  const zaiquan = ZAI_QUAN_MAP[dzIdx];
+
+  // Compute six qi keqi
+  const sitianIdx = LIU_QI.indexOf(sitian); // index in LIU_QI
+  const sixQi = QI_DATES.map((qd, i) => {
+    // 三之气 is position 2 (0-indexed), corresponds to sitian
+    // offset from sitian: qi_idx 0→三之气, 1→四之气, 2→五之气, 3→终之气, 4→初之气, 5→二之气
+    const seqOffset = (i - 2 + 6) % 6; // i=0→4, i=1→5, i=2→0, i=3→1, i=4→2, i=5→3
+    const keqiIdx = (sitianIdx + seqOffset) % 6;
+    return {
+      name: qd.name,
+      range: `${qd.start[0]}/${qd.start[1]} - ${qd.end[0]}/${qd.end[1]}`,
+      zhuchi: LIU_QI[(i + 0) % 6], // actually: 厥阴风木,少阴君火,少阳相火,太阴湿土,阳明燥金,太阳寒水
+      keqi: LIU_QI[keqiIdx],
+      start: qd.start,
+      end: qd.end,
+    };
+  });
+  // Fix 主气 order
+  const ZHU_QI = ['厥阴风木','少阴君火','少阳相火','太阴湿土','阳明燥金','太阳寒水'];
+  sixQi.forEach((q, i) => { q.zhuchi = ZHU_QI[i]; });
+
+  return {
+    year, tg, dz, tgIdx, dzIdx, isYang,
+    yearYun: yunStr,
+    yunElement,
+    yunNature: nature,
+    yunExcess: isYang,      // 太过
+    yunDeficiency: !isYang, // 不及
+    sitian, zaiquan,
+    elementInfo,
+    sixQi,
+  };
+}
+
+// ===== APP STATE =====
+let currentStep = 1;
+const totalSteps = 3;
+let selectedYear = new Date().getFullYear();
+let yearInfo = computeWuyunLiuqi(selectedYear);
+
+const answers = {
+  age: null, gender: null, bmi: null, bp: null,
+  smoke: null, alcohol: null, exercise: null, diabetes: null,
+  hyperlipidemia: null, heartDisease: null, familyHistory: null, priorStroke: null,
+  dizziness: null, irritability: null, sleep: null, dryMouth: null,
+  bowel: null, tempPref: null, bodyHeavy: null, fixedPain: null,
+  tongueColor: null, fatigue: null,
+};
+
+const SCORES = {
+  age: { '<40': 0, '40-49': 3, '50-59': 5, '60-69': 7, '70+': 10 },
+  gender: { female: 0, male: 3 },
+  bmi: { normal: 0, overweight: 2, obese: 4 },
+  bp: { normal: 0, preht: 3, ht1: 6, ht2: 9, ht3: 12, unknown: 3 },
+  smoke: { never: 0, former: 3, current: 7 },
+  alcohol: { none: 0, light: 1, moderate: 3, heavy: 5 },
+  exercise: { regular: 0, some: 1, none: 3 },
+  diabetes: { no: 0, prediabetes: 2, yes: 6 },
+  hyperlipidemia: { no: 0, unknown: 2, yes: 4 },
+  heartDisease: { no: 0, yes: 6 },
+  familyHistory: { no: 0, yes: 4 },
+  priorStroke: { no: 0, tia: 8, stroke: 12 },
+  dizziness: { none: 0, occasional: 4, frequent: 8 },
+  irritability: { calm: 0, sometimes: 3, often: 7 },
+  sleep: { good: 0, fair: 2, poor: 5 },
+  dryMouth: { no: 0, sometimes: 2, often: 5 },
+  bowel: { normal: 0, constipation: 3, loose: 3 },
+  tempPref: { neutral: 0, cold: 3, hot: 3 },
+  bodyHeavy: { no: 0, sometimes: 3, often: 6 },
+  fixedPain: { no: 0, sometimes: 4, often: 8 },
+  tongueColor: { normal: 0, dark: 6, red: 3, paleFat: 3 },
+  fatigue: { no: 0, sometimes: 2, often: 4 },
+};
+
+// ===== YEAR UI =====
+function initYearSelector() {
+  const sel = document.getElementById('yearSelect');
+  const currentYear = new Date().getFullYear();
+  for (let y = 1950; y <= 2100; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y + '年';
+    if (y === currentYear) opt.selected = true;
+    sel.appendChild(opt);
+  }
+  selectedYear = currentYear;
+  yearInfo = computeWuyunLiuqi(selectedYear);
+  updateYearDisplay();
+}
+
+function onYearChange() {
+  selectedYear = parseInt(document.getElementById('yearSelect').value);
+  yearInfo = computeWuyunLiuqi(selectedYear);
+  updateYearDisplay();
+  // If on results page, re-render with new year info
+  if (currentStep === 4) renderStep(4);
+}
+
+function updateYearDisplay() {
+  const yi = yearInfo;
+  document.getElementById('headerSeal').textContent = yi.tg + yi.dz;
+  document.getElementById('headerYear').textContent = yi.year + '年 · 五运六气体质评估';
+  document.getElementById('yearSummary').innerHTML = `
+    <div class="ys-item"><strong>岁运:</strong> ${yi.yearYun}（${yi.yunNature}气偏盛）</div>
+    <div class="ys-item"><strong>司天:</strong> ${yi.sitian}（上半年）</div>
+    <div class="ys-item"><strong>在泉:</strong> ${yi.zaiquan}（下半年）</div>
+  `;
+  renderQiGrid();
+  showCurrentDate();
+}
+
+function showCurrentDate() {
+  const now = new Date();
+  const mm = now.getMonth() + 1;
+  const dd = now.getDate();
+  document.getElementById('currentDate').textContent =
+    '今日: ' + now.getFullYear() + '年' + mm + '月' + dd + '日 · ' + getCurrentQi(mm, dd).name;
+}
+
+function getCurrentQi(mm, dd) {
+  for (let i = 0; i < yearInfo.sixQi.length; i++) {
+    const qi = yearInfo.sixQi[i];
+    const [sm, sd] = qi.start;
+    const [em, ed] = qi.end;
+    if (i === 5) {
+      if ((mm === sm && dd >= sd) || mm > sm || (mm === em && dd <= ed)) return qi;
+    } else {
+      if ((mm === sm && dd >= sd) || (mm > sm && mm < em) || (mm === em && dd <= ed)) return qi;
+    }
+  }
+  return { name: '未知', keqi: '' };
+}
+
+function getCurrentQiIndex(mm, dd) {
+  for (let i = 0; i < yearInfo.sixQi.length; i++) {
+    const qi = yearInfo.sixQi[i];
+    const [sm, sd] = qi.start;
+    const [em, ed] = qi.end;
+    if (i === 5) {
+      if ((mm === sm && dd >= sd) || mm > sm || (mm === em && dd <= ed)) return i;
+    } else {
+      if ((mm === sm && dd >= sd) || (mm > sm && mm < em) || (mm === em && dd <= ed)) return i;
+    }
+  }
+  return -1;
+}
+
+function renderQiGrid() {
+  const grid = document.getElementById('qiGrid');
+  const now = new Date();
+  const mm = now.getMonth() + 1;
+  const dd = now.getDate();
+  const currentQiIdx = getCurrentQiIndex(mm, dd);
+  const isCurrentYear = selectedYear === now.getFullYear();
+
+  grid.innerHTML = yearInfo.sixQi.map((qi, i) => {
+    const isActive = isCurrentYear && i === currentQiIdx;
+    return `<div class="qi-item${isActive ? ' active' : ''}">
+      <div class="qi-name">${qi.name}</div>
+      <div class="qi-date">${qi.range}</div>
+      <div class="qi-keqi">${qi.keqi}</div>
+      ${isActive ? '<div class="tag-current">当前</div>' : ''}
+    </div>`;
+  }).join('');
+}
+
+// ===== STEP RENDERING =====
+function renderStep(step) {
+  currentStep = step;
+  const card = document.getElementById('stepCard');
+  updateProgress();
+
+  if (step === 1) renderStep1(card);
+  else if (step === 2) renderStep2(card);
+  else if (step === 3) renderStep3(card);
+  else if (step === 4) renderResults(card);
+}
+
+function updateProgress() {
+  const pct = Math.round(((currentStep - 1) / (totalSteps - 1)) * 100);
+  const el = document.querySelector('.progress-fill');
+  if (el) el.style.width = Math.min(100, pct) + '%';
+}
+
+function getProgressHtml() {
+  const pct = Math.round(((currentStep - 1) / (totalSteps - 1)) * 100);
+  const dots = [1, 2, 3].map(n => {
+    let cls = '';
+    if (n < currentStep) cls = 'done';
+    else if (n === currentStep) cls = 'current';
+    return `<div class="step-dot ${cls}">${cls === 'done' ? '✓' : n}</div>`;
+  }).join('');
+  return `<div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, pct)}%;"></div></div>
+    <div class="progress-steps">${dots}</div>
+  </div>`;
+}
+
+// ===== STEP 1 =====
+function renderStep1(card) {
+  card.innerHTML = getProgressHtml() + `
+    <h3>第一步：基本信息</h3>
+    <div class="subtitle">了解您的基础情况</div>
+    <div class="form-group"><label>年龄</label><div class="option-group" id="opt-age"></div></div>
+    <div class="form-group"><label>性别</label><div class="option-group" id="opt-gender"></div></div>
+    <div class="form-group"><label>体重状况 (BMI)</label><div class="hint">BMI = 体重(kg) / 身高(m)²</div><div class="option-group" id="opt-bmi"></div></div>
+    <div class="form-group"><label>血压状况</label><div class="option-group" id="opt-bp"></div></div>
+    <div class="btn-row"><button class="btn btn-primary" onclick="goNext()">下一步 →</button></div>`;
+  renderOptions('age', [
+    { v: '<40',  l: '< 40岁',  s: 0 }, { v: '40-49', l: '40-49岁', s: 3 },
+    { v: '50-59', l: '50-59岁', s: 5 }, { v: '60-69', l: '60-69岁', s: 7 },
+    { v: '70+',  l: '≥ 70岁',  s: 10 },
+  ]);
+  renderOptions('gender', [{ v: 'female', l: '女', s: 0 }, { v: 'male', l: '男', s: 3 }]);
+  renderOptions('bmi', [
+    { v: 'normal', l: '正常 (<24)', s: 0 }, { v: 'overweight', l: '超重 (24-28)', s: 2 },
+    { v: 'obese', l: '肥胖 (≥28)', s: 4 },
+  ]);
+  renderOptions('bp', [
+    { v: 'normal', l: '正常 (<120/80)', s: 0 },
+    { v: 'preht', l: '正常高值 (120-139/80-89)', s: 3 },
+    { v: 'ht1', l: '高血压1级 (140-159/90-99)', s: 6 },
+    { v: 'ht2', l: '高血压2级 (160-179/100-109)', s: 9 },
+    { v: 'ht3', l: '高血压3级 (≥180/110)', s: 12 },
+    { v: 'unknown', l: '不清楚 / 未测量', s: 3 },
+  ]);
+}
+
+// ===== STEP 2 =====
+function renderStep2(card) {
+  card.innerHTML = getProgressHtml() + `
+    <h3>第二步：生活习惯与病史</h3>
+    <div class="subtitle">评估现代医学危险因素</div>
+    <div class="form-group"><label>吸烟情况</label><div class="option-group" id="opt-smoke"></div></div>
+    <div class="form-group"><label>饮酒情况</label><div class="option-group" id="opt-alcohol"></div></div>
+    <div class="form-group"><label>运动习惯</label><div class="option-group" id="opt-exercise"></div></div>
+    <div class="form-group"><label>糖尿病</label><div class="option-group" id="opt-diabetes"></div></div>
+    <div class="form-group"><label>血脂异常 (高血脂)</label><div class="option-group" id="opt-hyperlipidemia"></div></div>
+    <div class="form-group"><label>心脏病 / 房颤</label><div class="hint">包括冠心病、心房颤动、心衰等</div><div class="option-group" id="opt-heartDisease"></div></div>
+    <div class="form-group"><label>直系亲属卒中史</label><div class="option-group" id="opt-familyHistory"></div></div>
+    <div class="form-group"><label>既往卒中/TIA史</label><div class="hint">TIA = 短暂性脑缺血发作（小中风）</div><div class="option-group" id="opt-priorStroke"></div></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="renderStep(1)">← 上一步</button>
+      <button class="btn btn-primary" onclick="goNext()">下一步 →</button>
+    </div>`;
+  renderOptions('smoke', [{ v: 'never', l: '从不吸烟', s: 0 }, { v: 'former', l: '已戒烟 (>1年)', s: 3 }, { v: 'current', l: '目前吸烟', s: 7 }]);
+  renderOptions('alcohol', [{ v: 'none', l: '不饮酒', s: 0 }, { v: 'light', l: '少量 (<2两/天)', s: 1 }, { v: 'moderate', l: '中等 (2-5两/天)', s: 3 }, { v: 'heavy', l: '大量 (≥5两/天)', s: 5 }]);
+  renderOptions('exercise', [{ v: 'regular', l: '规律运动 (≥3次/周)', s: 0 }, { v: 'some', l: '偶尔运动', s: 1 }, { v: 'none', l: '几乎不运动', s: 3 }]);
+  renderOptions('diabetes', [{ v: 'no', l: '无', s: 0 }, { v: 'prediabetes', l: '血糖偏高 / 糖耐量异常', s: 2 }, { v: 'yes', l: '确诊糖尿病', s: 6 }]);
+  renderOptions('hyperlipidemia', [{ v: 'no', l: '无', s: 0 }, { v: 'unknown', l: '未检查 / 不清楚', s: 2 }, { v: 'yes', l: '确诊高血脂', s: 4 }]);
+  renderOptions('heartDisease', [{ v: 'no', l: '无', s: 0 }, { v: 'yes', l: '有心脏病/房颤', s: 6 }]);
+  renderOptions('familyHistory', [{ v: 'no', l: '无', s: 0 }, { v: 'yes', l: '有 (父母/兄弟姐妹)', s: 4 }]);
+  renderOptions('priorStroke', [{ v: 'no', l: '无', s: 0 }, { v: 'tia', l: '有过TIA (小中风)', s: 8 }, { v: 'stroke', l: '有过脑卒中', s: 12 }]);
+}
+
+// ===== STEP 3 =====
+function renderStep3(card) {
+  card.innerHTML = getProgressHtml() + `
+    <h3>第三步：中医体质倾向</h3>
+    <div class="subtitle">根据近半年的身体感受选择最符合的选项</div>
+    <div class="form-group"><label>是否经常头晕、头胀、头痛？</label><div class="option-group" id="opt-dizziness"></div></div>
+    <div class="form-group"><label>情绪是否容易急躁、易怒？</label><div class="option-group" id="opt-irritability"></div></div>
+    <div class="form-group"><label>睡眠质量如何？</label><div class="option-group" id="opt-sleep"></div></div>
+    <div class="form-group"><label>是否经常口干、口苦？</label><div class="option-group" id="opt-dryMouth"></div></div>
+    <div class="form-group"><label>大便情况</label><div class="option-group" id="opt-bowel"></div></div>
+    <div class="form-group"><label>对冷热的感受</label><div class="option-group" id="opt-tempPref"></div></div>
+    <div class="form-group"><label>是否感到身体沉重、困倦？</label><div class="option-group" id="opt-bodyHeavy"></div></div>
+    <div class="form-group"><label>是否有固定部位的刺痛或麻木？</label><div class="option-group" id="opt-fixedPain"></div></div>
+    <div class="form-group"><label>唇舌颜色倾向 (自观)</label><div class="option-group" id="opt-tongueColor"></div></div>
+    <div class="form-group"><label>是否容易疲劳、气短？</label><div class="option-group" id="opt-fatigue"></div></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="renderStep(2)">← 上一步</button>
+      <button class="btn btn-primary" onclick="calculateResults()">查看结果 →</button>
+    </div>`;
+  renderOptions('dizziness', [{ v: 'none', l: '几乎没有', s: 0 }, { v: 'occasional', l: '偶尔', s: 4 }, { v: 'frequent', l: '经常', s: 8 }]);
+  renderOptions('irritability', [{ v: 'calm', l: '情绪平稳', s: 0 }, { v: 'sometimes', l: '有时急躁', s: 3 }, { v: 'often', l: '经常烦躁易怒', s: 7 }]);
+  renderOptions('sleep', [{ v: 'good', l: '睡眠良好', s: 0 }, { v: 'fair', l: '入睡困难或多梦', s: 2 }, { v: 'poor', l: '严重失眠', s: 5 }]);
+  renderOptions('dryMouth', [{ v: 'no', l: '不口干', s: 0 }, { v: 'sometimes', l: '偶尔口干口苦', s: 2 }, { v: 'often', l: '经常口干口苦', s: 5 }]);
+  renderOptions('bowel', [{ v: 'normal', l: '正常', s: 0 }, { v: 'constipation', l: '经常便秘 / 大便干结', s: 3 }, { v: 'loose', l: '大便稀溏 / 不成形', s: 3 }]);
+  renderOptions('tempPref', [{ v: 'neutral', l: '无明显偏颇', s: 0 }, { v: 'cold', l: '怕冷 / 手脚凉', s: 3 }, { v: 'hot', l: '怕热 / 手足心热', s: 3 }]);
+  renderOptions('bodyHeavy', [{ v: 'no', l: '没有', s: 0 }, { v: 'sometimes', l: '偶尔', s: 3 }, { v: 'often', l: '经常身体沉重 / 头重如裹', s: 6 }]);
+  renderOptions('fixedPain', [{ v: 'no', l: '没有', s: 0 }, { v: 'sometimes', l: '偶尔固定部位刺痛', s: 4 }, { v: 'often', l: '经常刺痛 / 肢体麻木', s: 8 }]);
+  renderOptions('tongueColor', [
+    { v: 'normal', l: '淡红舌', s: 0 }, { v: 'dark', l: '舌质偏暗 / 有瘀斑', s: 6 },
+    { v: 'red', l: '舌红 / 少苔', s: 3 }, { v: 'paleFat', l: '舌淡胖 / 有齿痕', s: 3 },
+  ]);
+  renderOptions('fatigue', [{ v: 'no', l: '精力充沛', s: 0 }, { v: 'sometimes', l: '偶尔疲劳', s: 2 }, { v: 'often', l: '经常乏力气短', s: 4 }]);
+}
+
+// ===== OPTIONS & VALIDATION =====
+function renderOptions(field, options) {
+  const container = document.getElementById('opt-' + field);
+  if (!container) return;
+  container.innerHTML = options.map(o =>
+    `<button class="option-btn${answers[field] === o.v ? ' selected' : ''}"
+      data-field="${field}" data-value="${o.v}" onclick="selectOption(this)">${o.l}</button>`
+  ).join('');
+}
+
+function selectOption(btn) {
+  answers[btn.dataset.field] = btn.dataset.value;
+  btn.parentElement.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function getStepFields(step) {
+  if (step === 1) return ['age', 'gender', 'bmi', 'bp'];
+  if (step === 2) return ['smoke', 'alcohol', 'exercise', 'diabetes', 'hyperlipidemia', 'heartDisease', 'familyHistory', 'priorStroke'];
+  if (step === 3) return ['dizziness', 'irritability', 'sleep', 'dryMouth', 'bowel', 'tempPref', 'bodyHeavy', 'fixedPain', 'tongueColor', 'fatigue'];
+  return [];
+}
+
+function isStepComplete(step) {
+  return getStepFields(step).every(f => answers[f] !== null);
+}
+
+function goNext() {
+  if (!isStepComplete(currentStep)) { alert('请完成当前步骤的所有问题后再继续。'); return; }
+  if (currentStep < totalSteps) { renderStep(currentStep + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+
+// ===== SCORING =====
+function calcModernScore() {
+  const fields = ['age', 'gender', 'bmi', 'bp', 'smoke', 'alcohol', 'exercise',
+                  'diabetes', 'hyperlipidemia', 'heartDisease', 'familyHistory', 'priorStroke'];
+  return fields.reduce((s, f) => s + (SCORES[f]?.[answers[f]] || 0), 0);
+}
+
+function calcTcmScore() {
+  const fields = ['dizziness', 'irritability', 'sleep', 'dryMouth', 'bowel',
+                  'tempPref', 'bodyHeavy', 'fixedPain', 'tongueColor', 'fatigue'];
+  return fields.reduce((s, f) => s + (SCORES[f]?.[answers[f]] || 0), 0);
+}
+
+function calcTcmSubScores() {
+  const s = (f, v) => SCORES[f]?.[v || answers[f]] || 0;
+  return {
+    bloodStasis: s('fixedPain') + (answers.tongueColor === 'dark' ? 6 : 0),
+    liverYang: s('dizziness') + s('irritability') + s('sleep') + s('dryMouth'),
+    phlegmDamp: s('bodyHeavy') + (answers.tongueColor === 'paleFat' ? 3 : 0) + (answers.bowel === 'loose' ? 3 : 0),
+    yinDef: (answers.tempPref === 'hot' ? 3 : 0) + (answers.tongueColor === 'red' ? 3 : 0) + s('dryMouth'),
+    yangDef: (answers.tempPref === 'cold' ? 3 : 0) + s('fatigue'),
+  };
+}
+
+function calcYearAdjustment(tcmSub) {
+  const yi = yearInfo;
+  const el = yi.yunElement; // 木/火/土/金/水
+  let adj = 0;
+
+  // Interaction: year element excess + corresponding constitution vulnerability
+  if (yi.yunExcess) {
+    if (el === '水') {
+      if (tcmSub.yangDef >= 4) adj += 4;     // cold + yang def
+      if (tcmSub.bloodStasis >= 5) adj += 4; // cold congeals blood
+      if (tcmSub.phlegmDamp >= 4) adj += 2;  // cold-damp
+    } else if (el === '火') {
+      if (tcmSub.yinDef >= 4) adj += 4;      // heat + yin def
+      if (tcmSub.liverYang >= 8) adj += 4;   // fire stirs liver
+      if (tcmSub.bloodStasis >= 5) adj += 2; // heat drives blood recklessly
+    } else if (el === '木') {
+      if (tcmSub.liverYang >= 8) adj += 5;   // wind + liver yang
+      if (tcmSub.bloodStasis >= 5) adj += 2;
+      if (tcmSub.yinDef >= 4) adj += 2;      // wind dries yin
+    } else if (el === '金') {
+      if (tcmSub.yinDef >= 4) adj += 4;      // dryness + yin def
+      if (tcmSub.bloodStasis >= 5) adj += 2;
+    } else if (el === '土') {
+      if (tcmSub.phlegmDamp >= 4) adj += 4;  // damp + phlegm
+      if (tcmSub.yangDef >= 4) adj += 2;
+    }
+  } else {
+    // 不及 year: the element is weak, related organ more vulnerable
+    if (el === '水' && tcmSub.yangDef >= 3) adj += 2;
+    if (el === '火' && (tcmSub.yangDef >= 3 || tcmSub.bloodStasis >= 4)) adj += 2;
+    if (el === '木' && tcmSub.bloodStasis >= 4) adj += 2;
+    if (el === '金' && tcmSub.yinDef >= 3) adj += 2;
+    if (el === '土' && tcmSub.phlegmDamp >= 3) adj += 2;
+  }
+
+  // Interaction: sitian nature + constitution
+  const st = yi.sitian;
+  if ((st === '少阴君火' || st === '少阳相火') && tcmSub.yinDef >= 4) adj += 3;
+  if ((st === '少阴君火' || st === '少阳相火') && tcmSub.liverYang >= 8) adj += 3;
+  if (st === '厥阴风木' && tcmSub.liverYang >= 8) adj += 4;
+  if (st === '太阴湿土' && tcmSub.phlegmDamp >= 4) adj += 3;
+  if (st === '太阳寒水' && tcmSub.yangDef >= 4) adj += 3;
+  if (st === '阳明燥金' && tcmSub.yinDef >= 4) adj += 2;
+
+  return Math.min(adj, 12);
+}
+
+function calcTotal() {
+  const modern = calcModernScore();
+  const tcm = calcTcmScore();
+  const tcmSub = calcTcmSubScores();
+  const yearAdj = calcYearAdjustment(tcmSub);
+  const modernNorm = Math.min(50, Math.round((modern / 72) * 50));
+  const tcmNorm = Math.min(38, Math.round((tcm / 55) * 38));
+  const total = Math.min(100, modernNorm + tcmNorm + yearAdj);
+  return { modern, tcm, yearAdj, modernNorm, tcmNorm, total, tcmSub };
+}
+
+function getRiskLevel(score) {
+  if (score < 20) return { level: '低风险', color: 'var(--risk-low)', desc: '您的卒中风险较低，请继续保持健康生活方式。' };
+  if (score < 40) return { level: '轻度风险', color: 'var(--risk-mild)', desc: '存在部分危险因素，建议关注并改善生活方式。' };
+  if (score < 60) return { level: '中度风险', color: 'var(--risk-moderate)', desc: '多项危险因素叠加，建议定期体检并咨询医生。' };
+  if (score < 80) return { level: '高风险', color: 'var(--risk-high)', desc: '卒中风险较高，请尽快就医进行全面评估。' };
+  return { level: '极高风险', color: 'var(--risk-veryhigh)', desc: '风险显著升高，强烈建议立即就医！' };
+}
+
+// ===== RESULTS =====
+function calculateResults() {
+  if (!isStepComplete(3)) { alert('请完成所有问题后再查看结果。'); return; }
+  renderStep(4);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderResults(card) {
+  const { modern, tcm, yearAdj, modernNorm, tcmNorm, total, tcmSub } = calcTotal();
+  const risk = getRiskLevel(total);
+  const yi = yearInfo;
+  const now = new Date();
+  const mm = now.getMonth() + 1;
+  const dd = now.getDate();
+  const currentQi = getCurrentQi(mm, dd);
+  const currentQiIdx = getCurrentQiIndex(mm, dd);
+  const yearRecs = getYearRecommendations(tcmSub);
+  const qiWarnings = getCurrentQiWarning(currentQiIdx, tcmSub);
+  const yearLabel = yi.tg + yi.dz;
+  const acupoints = getAcupointRecommendations();
+
+  card.innerHTML = `
+    <h3>评估结果</h3>
+    <div class="subtitle">基于${yi.year}年（${yearLabel}）五运六气与个人体质的综合评估</div>
+
+    <div class="result-header">
+      <div class="risk-circle" style="background:${risk.color};">
+        <div class="score">${total}</div>
+        <div class="label">分 / 100分</div>
+      </div>
+      <h4 style="color:${risk.color};margin-top:8px;">${risk.level}</h4>
+      <p style="font-size:14px;color:var(--text-light);margin-top:4px;">${risk.desc}</p>
+    </div>
+
+    ${qiWarnings ? `<div class="warning-box">${qiWarnings}</div>` : ''}
+
+    <div class="result-detail">
+      <div class="result-section">
+        <h4>评分明细</h4>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span>现代医学危险因素</span><span>${modernNorm} / 50 (原始分: ${modern})</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>中医体质评估</span><span>${tcmNorm} / 38 (原始分: ${tcm})</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>${yearLabel}年运气加成</span><span>+${yearAdj} / 12</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--border);padding-top:4px;">
+            <span>综合评分</span><span style="color:${risk.color};">${total} / 100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h4>中医体质分析</h4>
+        <div class="risk-factors-summary">
+          <div class="factor-chip${tcmSub.bloodStasis >= 5 ? ' high-risk' : ''}">
+            <span>血瘀倾向</span><span class="val">${getTcmLevel(tcmSub.bloodStasis, 12)}</span></div>
+          <div class="factor-chip${tcmSub.liverYang >= 8 ? ' high-risk' : ''}">
+            <span>肝阳上亢</span><span class="val">${getTcmLevel(tcmSub.liverYang, 20)}</span></div>
+          <div class="factor-chip${tcmSub.phlegmDamp >= 6 ? ' high-risk' : ''}">
+            <span>痰湿内盛</span><span class="val">${getTcmLevel(tcmSub.phlegmDamp, 12)}</span></div>
+          <div class="factor-chip${tcmSub.yinDef >= 6 ? ' high-risk' : ''}">
+            <span>阴虚火旺</span><span class="val">${getTcmLevel(tcmSub.yinDef, 11)}</span></div>
+          <div class="factor-chip${tcmSub.yangDef >= 5 ? ' high-risk' : ''}">
+            <span>阳虚寒凝</span><span class="val">${getTcmLevel(tcmSub.yangDef, 7)}</span></div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h4>${yi.year}年（${yearLabel}）运气与您的体质交互</h4>
+        <p style="font-size:13px;margin-bottom:8px;">
+          岁运<strong>${yi.yearYun}</strong>（${yi.yunNature}气偏盛），
+          司天<strong>${yi.sitian}</strong>（上半年），在泉<strong>${yi.zaiquan}</strong>（下半年）。
+          当前处于<strong>${currentQi.name}</strong>（客气: ${getCurrentQi(mm, dd).keqi || currentQi.keqi || '—'}）。
+        </p>
+        <ul>${yearRecs.map(r => `<li>${r}</li>`).join('')}</ul>
+      </div>
+
+      <div class="result-section">
+        <h4>生活方式建议</h4>
+        <ul id="lifeAdvice"></ul>
+      </div>
+
+      <div class="result-section">
+        <h4>穴位保健建议</h4>
+        <ul>${acupoints.map(a => `<li>${a}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="renderStep(3)">← 修改答案</button>
+      <button class="btn btn-primary" onclick="resetAll()">重新评估</button>
+    </div>
+  `;
+
+  renderLifeAdvice(total, tcmSub);
+}
+
+function getTcmLevel(score, max) {
+  const r = score / max;
+  return r < 0.2 ? '低' : r < 0.5 ? '中' : '高';
+}
+
+function getYearRecommendations(tcmSub) {
+  const yi = yearInfo;
+  const recs = [];
+  const el = yi.yunElement;
+
+  // General year advice based on element
+  const generalAdvice = {
+    '木': yi.yunExcess ? '风气偏盛之年，需注意<strong>平肝息风</strong>，避免情绪波动引发肝风内动。' : '木运不及之年，肝气易郁，需注意<strong>疏肝理气</strong>。',
+    '火': yi.yunExcess ? '火气偏盛之年，需注意<strong>清心降火</strong>，避免辛辣燥热饮食。' : '火运不及之年，心气易弱，需注意<strong>养心安神</strong>。',
+    '土': yi.yunExcess ? '湿气偏盛之年，需注意<strong>健脾祛湿</strong>，避免生冷肥甘厚味。' : '土运不及之年，脾胃易弱，需注意<strong>健脾益气</strong>。',
+    '金': yi.yunExcess ? '燥气偏盛之年，需注意<strong>润燥养阴</strong>，多食滋润之品。' : '金运不及之年，肺气易弱，需注意<strong>补肺固表</strong>。',
+    '水': yi.yunExcess ? '寒气偏盛之年，需注意<strong>温阳散寒</strong>，尤其是头颈部和腰腹部保暖。' : '水运不及之年，肾气易弱，需注意<strong>补肾固精</strong>。',
+  };
+  recs.push(generalAdvice[el] || generalAdvice['水']);
+
+  // Constitution-specific interaction advice
+  if (el === '水' && yi.yunExcess) {
+    if (tcmSub.yangDef >= 4) recs.push('您有阳虚倾向，寒气更易伤阳。建议适当食用<strong>生姜、肉桂、羊肉</strong>等温阳食物，艾灸关元、命门。');
+    if (tcmSub.bloodStasis >= 5) recs.push('寒邪易使血脉凝滞，加重血瘀。建议食用<strong>山楂、黑木耳、三七</strong>等活血之品，保持适度运动。');
+    if (tcmSub.phlegmDamp >= 4) recs.push('寒水助长痰湿。建议<strong>健脾祛湿</strong>，可食用薏米、赤小豆、茯苓。');
+  } else if (el === '火' && yi.yunExcess) {
+    if (tcmSub.yinDef >= 4) recs.push('您有阴虚倾向，火热更易伤阴。建议<strong>滋阴降火</strong>，食用百合、麦冬、石斛，避免辛辣。');
+    if (tcmSub.liverYang >= 8) recs.push('火邪易引动肝阳。需<strong>平肝潜阳</strong>，可用菊花、决明子代茶饮。');
+  } else if (el === '木' && yi.yunExcess) {
+    if (tcmSub.liverYang >= 8) recs.push('风木之年，肝阳易亢。需<strong>平肝息风</strong>，可用天麻、钩藤代茶，保持情绪稳定。');
+    if (tcmSub.yinDef >= 4) recs.push('风胜则干，需<strong>养阴柔肝</strong>，可食枸杞、桑椹、白芍。');
+  } else if (el === '金' && yi.yunExcess) {
+    if (tcmSub.yinDef >= 4) recs.push('燥气伤阴。建议<strong>润肺养阴</strong>，食用梨、百合、麦冬、银耳。');
+  } else if (el === '土' && yi.yunExcess) {
+    if (tcmSub.phlegmDamp >= 4) recs.push('湿气加重痰湿。建议<strong>健脾祛湿化痰</strong>，食用陈皮、半夏、茯苓。');
+  }
+
+  // Sitian-specific advice
+  const st = yi.sitian;
+  if ((st === '少阴君火' || st === '少阳相火') && tcmSub.yinDef >= 4) {
+    recs.push('司天火热偏盛，您有阴虚体质，上半年需注意<strong>清热养阴</strong>，避免烈日暴晒。');
+  }
+  if (st === '厥阴风木' && tcmSub.liverYang >= 8) {
+    recs.push('司天风木偏盛，风火相煽，需注意<strong>情绪平稳</strong>，避免暴怒。');
+  }
+  if (st === '太阳寒水' && tcmSub.yangDef >= 4) {
+    recs.push('司天寒气偏盛，阳虚者上半年尤需<strong>防寒保暖</strong>。');
+  }
+  if (st === '太阴湿土' && tcmSub.phlegmDamp >= 4) {
+    recs.push('司天湿气偏盛，痰湿体质者需注意<strong>健脾祛湿</strong>。');
+  }
+
+  // Close with year-specific note
+  const closeMap = {
+    '木': '今年风气偏盛，注意防风护肝，保持情绪舒畅。',
+    '火': '今年火气偏盛，注意清心降火，避免过劳。',
+    '土': '今年湿气偏盛，注意健脾祛湿，饮食清淡。',
+    '金': '今年燥气偏盛，注意润燥养阴，多饮水。',
+    '水': '今年寒气偏盛，注意温阳防寒，护好心肾阳气。',
+  };
+  recs.push(closeMap[el] || '');
+
+  return recs.filter(Boolean);
+}
+
+function getCurrentQiWarning(qiIdx, tcmSub) {
+  if (qiIdx < 0) return null;
+  const qi = yearInfo.sixQi[qiIdx];
+  const keqi = qi.keqi;
+  const warnings = [];
+
+  warnings.push('当前' + qi.name + '，客气为' + keqi + '。');
+
+  if (keqi === '厥阴风木') {
+    warnings.push('「风为百病之长」，风邪易引动肝风内动。');
+    if (tcmSub.liverYang >= 5) warnings.push('您有肝阳偏亢倾向，风火相煽，近期注意情绪平稳，避免暴怒。');
+  } else if (keqi === '少阴君火' || keqi === '少阳相火') {
+    warnings.push('火热偏盛，易扰心神，迫血妄行。');
+    if (tcmSub.yinDef >= 4 || tcmSub.liverYang >= 5) warnings.push('阴虚/阳亢体质需注意防暑降火，避免烈日暴晒，多饮温水。');
+  } else if (keqi === '太阴湿土') {
+    warnings.push('湿气偏盛，阻滞气机。');
+    if (tcmSub.phlegmDamp >= 4) warnings.push('痰湿体质者湿气加重，注意健脾祛湿。');
+  } else if (keqi === '阳明燥金') {
+    warnings.push('燥气偏盛，易伤津液。');
+    if (tcmSub.yinDef >= 4) warnings.push('阴虚体质者注意润燥养阴，多食滋润之品。');
+  } else if (keqi === '太阳寒水') {
+    warnings.push('寒气较重，血脉易凝滞。');
+    if (tcmSub.yangDef >= 4) warnings.push('阳虚者尤需注意防寒保暖，晨起避免骤然接触冷空气。');
+    if (tcmSub.bloodStasis >= 5) warnings.push('血瘀体质者注意温通血脉，可适当饮用温性茶饮。');
+  }
+
+  return '<strong>' + qi.name + '预警：</strong>' + warnings.join(' ');
+}
+
+function getAcupointRecommendations() {
+  const yi = yearInfo;
+  const base = [
+    '<strong>太冲 (LR3)</strong> — 平肝潜阳，疏肝理气（足背第1-2跖骨间）',
+    '<strong>内关 (PC6)</strong> — 宁心安神，宽胸理气（腕横纹上2寸）',
+    '<strong>足三里 (ST36)</strong> — 健脾化痰，补益气血（外膝眼下3寸）',
+    '<strong>风池 (GB20)</strong> — 祛风通络，清利头目（后发际两侧凹陷处）',
+  ];
+  // Year-specific additional acupoint
+  const yearExtra = {
+    '木': '<strong>阳陵泉 (GB34)</strong> — 疏肝利胆，舒筋活络（腓骨小头前下方）',
+    '火': '<strong>曲池 (LI11)</strong> — 清热泻火，调和气血（肘横纹外侧端）',
+    '土': '<strong>阴陵泉 (SP9)</strong> — 健脾祛湿（胫骨内侧髁后下方）',
+    '金': '<strong>太渊 (LU9)</strong> — 补肺益气，润燥（腕横纹桡动脉搏动处）',
+    '水': '<strong>涌泉 (KI1)</strong> — 滋水涵木，引火归元（足底前1/3凹陷处）',
+  };
+  base.push(yearExtra[yi.yunElement] || yearExtra['水']);
+  return base;
+}
+
+function renderLifeAdvice(total, tcmSub) {
+  const advice = document.getElementById('lifeAdvice');
+  if (!advice) return;
+  const yi = yearInfo;
+  const items = [];
+
+  items.push('<strong>饮食：</strong>清淡低盐低脂饮食，多吃蔬菜水果。' + getDietAdvice(yi) + '推荐：芹菜、黑木耳、山楂、核桃。');
+  items.push('<strong>运动：</strong>每周至少150分钟中等强度有氧运动（快走、游泳、太极）。避免骤然剧烈运动。');
+  items.push('<strong>作息：</strong>保持规律作息，子时（23:00）前入睡。睡前可温水泡脚。');
+  items.push('<strong>情志：</strong>保持情绪平稳，避免大喜大悲大怒。建议练习静坐或八段锦。');
+
+  if (total >= 40) {
+    items.push('<strong>监测：</strong>建议定期监测血压、血糖、血脂。如出现突发面部歪斜、单侧肢体无力、言语不清等症状，立即就医！');
+  }
+  if (answers.smoke === 'current') items.push('<strong>戒烟：</strong>吸烟是卒中的独立危险因素，强烈建议戒烟。');
+  if (answers.alcohol === 'heavy' || answers.alcohol === 'moderate') items.push('<strong>限酒：</strong>大量饮酒显著增加卒中风险，建议严格限制或戒酒。');
+
+  advice.innerHTML = items.map(s => '<li>' + s + '</li>').join('');
+}
+
+function getDietAdvice(yi) {
+  const m = {
+    '木': '风气偏盛，饮食宜甘缓，少食辛辣发散之品。',
+    '火': '火气偏盛，饮食宜清凉，少食辛辣燥热之品。',
+    '土': '湿气偏盛，饮食宜淡渗，少食生冷肥甘。',
+    '金': '燥气偏盛，饮食宜滋润，多食银耳、梨、百合等。',
+    '水': '寒气偏盛，饮食宜温热，少食生冷寒凉之品。',
+  };
+  return m[yi.yunElement] || '';
+}
+
+function resetAll() {
+  Object.keys(answers).forEach(k => { answers[k] = null; });
+  renderStep(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== INIT =====
+initYearSelector();
+renderStep(1);
+</script>
+</body>
+</html>
